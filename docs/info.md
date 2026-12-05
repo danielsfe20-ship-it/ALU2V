@@ -1,20 +1,41 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
+# ALU 2 Bits
 
 ## How it works
 
-Explain how your project works
+This project implements a **2-bit Arithmetic Logic Unit (ALU)**.
+
+It receives two 3-bit operands (**A** and **B**) and a 2-bit operation code (**OP**) and produces a 4-bit result (**Y**) together with three status flags:
+
+- **C** → Carry / Borrow / Overflow  
+- **Z** → Zero  
+- **E** → Error (division by zero)
+
+### Operations
+
+| OP  | Operation | Description                          |
+|-----|-----------|--------------------------------------|
+| 00  | ADD       | Y = A + B                            |
+| 01  | SUB       | Y = A − B                            |
+| 10  | MUL       | Y = (A × B)[3:0]                     |
+| 11  | DIV       | Y = A / B (integer). E=1 if B=0      |
+
+### Pin mapping
+
+- `ui_in[2:0]` → Operand A  
+- `ui_in[5:3]` → Operand B  
+- `ui_in[7:6]` → Operation code  
+
+- `uo_out[3:0]` → Result Y  
+- `uo_out[4]`   → Flag C  
+- `uo_out[5]`   → Flag Z  
+- `uo_out[6]`   → Flag E  
 
 ## How to test
 
-Explain how to use your project
+1. Set `ena = 1`
+2. Place the values of A, B and OP on `ui_in`
+3. Read the result and flags from `uo_out`
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+No external hardware is required.
